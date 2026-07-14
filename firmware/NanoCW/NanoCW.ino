@@ -77,22 +77,33 @@ void loop() {
         decodedCode,
         sizeof(decodedCode))) {
 
-    if (decodedCharacter == MORSE_START) {
-      Serial.print(F("PROSIGN START MORSE "));
-      Serial.println(decodedCode);
+    switch (static_cast<MorseSpecial>(decodedCharacter)) {
+      case MorseSpecial::Start:
+        Serial.print(F("PROSIGN START MORSE "));
+        Serial.println(decodedCode);
+        break;
 
-    } else if (decodedCharacter == MORSE_END) {
-      Serial.print(F("PROSIGN END MORSE "));
-      Serial.println(decodedCode);
+      case MorseSpecial::End:
+        Serial.print(F("PROSIGN END MORSE "));
+        Serial.println(decodedCode);
+        break;
 
-    } else if (decodedCharacter == MORSE_ERROR) {
-      Serial.println(F("BACKSPACE"));
+      case MorseSpecial::Understood:
+        Serial.print(F("PROSIGN UNDERSTOOD "));
+        Serial.println(decodedCode);
+        break;
 
-    } else {
-      Serial.print(F("CHAR "));
-      Serial.print(decodedCharacter);
-      Serial.print(F(" MORSE "));
-      Serial.println(decodedCode);
+      case MorseSpecial::Wait:
+        Serial.print(F("PROSIGN WAIT "));
+        Serial.println(decodedCode);
+        break;
+
+      case MorseSpecial::Error:
+        Serial.println(F("BACKSPACE"));
+        break;
+
+      default:
+        break;
     }
   }
 

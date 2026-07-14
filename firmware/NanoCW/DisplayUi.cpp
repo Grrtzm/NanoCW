@@ -27,6 +27,28 @@ byte omegaGlyph[8] = {
   B00000
 };
 
+byte checkGlyph[8] = {
+  B00000,
+  B00001,
+  B00010,
+  B10100,
+  B01000,
+  B00000,
+  B00000,
+  B00000
+};
+
+byte waitGlyph[8] = {
+  B11111,
+  B10001,
+  B01010,
+  B00100,
+  B01010,
+  B10001,
+  B11111,
+  B00000
+};
+
 byte backspaceGlyph[8] = {
   B00000,
   B00100,
@@ -37,7 +59,6 @@ byte backspaceGlyph[8] = {
   B00000,
   B00000
 };
-
 }
 
 DisplayUi::DisplayUi(LiquidCrystal_I2C& lcd,
@@ -63,7 +84,9 @@ void DisplayUi::begin() {
   delay(20);
   _lcd.createChar(1, alphaGlyph);
   _lcd.createChar(2, omegaGlyph);
-  _lcd.createChar(3, backspaceGlyph);
+  _lcd.createChar(3, checkGlyph);
+  _lcd.createChar(4, waitGlyph);
+  _lcd.createChar(5, backspaceGlyph);
 
   _lcd.clear();
   delay(2);

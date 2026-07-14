@@ -8,7 +8,33 @@ struct MorseEntry {
 };
 
 const MorseEntry MORSE_TABLE[] = {
-  { ".-", 'A' }, { "-...", 'B' }, { "-.-.", 'C' }, { "-..", 'D' }, { ".", 'E' }, { "..-.", 'F' }, { "--.", 'G' }, { "....", 'H' }, { "..", 'I' }, { ".---", 'J' }, { "-.-", 'K' }, { ".-..", 'L' }, { "--", 'M' }, { "-.", 'N' }, { "---", 'O' }, { ".--.", 'P' }, { "--.-", 'Q' }, { ".-.", 'R' }, { "...", 'S' }, { "-", 'T' }, { "..-", 'U' }, { "...-", 'V' }, { ".--", 'W' }, { "-..-", 'X' }, { "-.--", 'Y' }, { "--..", 'Z' },
+  // according to https://www.itu.int/rec/R-REC-M.1677-1-200910-I/
+  { ".-", 'A' },
+  { "-...", 'B' },
+  { "-.-.", 'C' },
+  { "-..", 'D' },
+  { ".", 'E' },
+  { "..-.", 'F' },
+  { "--.", 'G' },
+  { "....", 'H' },
+  { "..", 'I' },
+  { ".---", 'J' },
+  { "-.-", 'K' },
+  { ".-..", 'L' },
+  { "--", 'M' },
+  { "-.", 'N' },
+  { "---", 'O' },
+  { ".--.", 'P' },
+  { "--.-", 'Q' },
+  { ".-.", 'R' },
+  { "...", 'S' },
+  { "-", 'T' },
+  { "..-", 'U' },
+  { "...-", 'V' },
+  { ".--", 'W' },
+  { "-..-", 'X' },
+  { "-.--", 'Y' },
+  { "--..", 'Z' },
 
   { "-----", '0' },
   { ".----", '1' },
@@ -33,11 +59,15 @@ const MorseEntry MORSE_TABLE[] = {
   { "-....-", '-' },
   { "-...-", '=' },
   { ".--.-.", '@' },
-
+  { "-.--.", '(' },
+  { "-.--.-", ')' },
+  
   // Prosigns
-  { "-.-.-", MORSE_START },
-  { "...-.-", MORSE_END },
-  { "........", MORSE_ERROR }
+  { "-.-.-", static_cast<char>(MorseSpecial::Start) },       // KA
+  { "...-.-", static_cast<char>(MorseSpecial::End) },        // SH
+  { "........", static_cast<char>(MorseSpecial::Error) },    // HH
+  { "...-.", static_cast<char>(MorseSpecial::Understood) },  // VE
+  { ".-...", static_cast<char>(MorseSpecial::Wait) }         // AS
 };
 
 constexpr size_t MORSE_TABLE_SIZE =
@@ -75,7 +105,7 @@ void MorseDecoder::update(bool keyerBusy,
     strncpy(_decodedCode, _code, CODE_BUFFER_SIZE - 1);
     _decodedCode[CODE_BUFFER_SIZE - 1] = '\0';
 
-    if (_decodedCharacter == MORSE_ERROR) {
+    if (_decodedCharacter == static_cast<char>(MorseSpecial::Error)) {  //MORSE_ERROR) {
       removeLastCharacter();
       _wordSpaceAdded = true;
     } else {

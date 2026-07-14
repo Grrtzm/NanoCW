@@ -2,9 +2,16 @@
 #include <Arduino.h>
 #include "KeyerTypes.h"
 
-constexpr char MORSE_START = '\x01';
-constexpr char MORSE_END   = '\x02';
-constexpr char MORSE_ERROR = '\x03';
+enum class MorseSpecial : uint8_t
+{
+    None = 0,
+
+    Start,
+    End,
+    Understood,
+    Wait,
+    Error
+};
 
 class MorseDecoder {
 public:
